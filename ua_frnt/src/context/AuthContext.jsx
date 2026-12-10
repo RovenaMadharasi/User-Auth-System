@@ -21,8 +21,10 @@ export const AuthProvider = ({ children }) => {
     setUser(null)
   }
 
+  const isLoggedIn = !!user
+
   return (
-    <AuthContext.Provider value={{ user, login, logout }}>
+    <AuthContext.Provider value={{ user, setUser, login, logout, isLoggedIn }}>
       {children}
     </AuthContext.Provider>
   )

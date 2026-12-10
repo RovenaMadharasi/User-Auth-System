@@ -51,6 +51,10 @@ const Profile = () => {
           <p>
             <strong>Email:</strong> {profile?.email || 'Not available'}
           </p>
+
+          <p>
+            <strong>Role:</strong> {profile?.role || 'user'}
+          </p>
         </div>
       </div>
     </div>

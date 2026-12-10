@@ -10,7 +10,7 @@ import {
   logout
 } from '../controllers/authController.js'
 
-import authMiddleware from '../middleware/authMiddleware.js'
+import { authMiddleware } from '../middleware/authMiddleware.js'
 
 const router = express.Router()
 
@@ -21,6 +21,8 @@ router.post('/login', login)
 router.post('/forgot-password', forgotPassword)
 
 router.post('/reset-password/:token', resetPassword)
+
+router.get('/verify-token', authMiddleware, getProfile)
 
 router.get('/profile', authMiddleware, getProfile)
 

@@ -2,7 +2,7 @@
 import bcrypt from 'bcryptjs'
 import jwt from 'jsonwebtoken'
 import crypto from 'crypto'
-import User from '../models/user_schema.js'
+import User from '../models/user.schema.js'
 
 import {
   sendWelcomeMail,
@@ -56,6 +56,7 @@ export const register = async (req, res) => {
 }
 
 
+
 export const login = async (req, res) => {
   const { email, password } = req.body
 
@@ -85,7 +86,7 @@ export const login = async (req, res) => {
     }
 
     const token = jwt.sign(
-      { id: user._id },
+      { _id: user._id },
       process.env.JWT_SECRET,
       { expiresIn: '1d' }
     )
@@ -96,7 +97,8 @@ export const login = async (req, res) => {
       user: {
         id: user._id,
         name: user.name,
-        email: user.email
+        email: user.email,
+        role: user.role
       }
     })
 
@@ -202,9 +204,11 @@ export const resetPassword = async (req, res) => {
 }
 
 
+
 export const getProfile = async (req, res) => {
   try {
-    const user = await User.findById(req.user.id).select('-password -resetPasswordToken -resetPasswordExpires')
+    const user = await User.findById(req.user._id)
+      .select('-password -resetPasswordToken -resetPasswordExpires')
 
     if (!user) {
       return res.status(404).json({
@@ -216,7 +220,8 @@ export const getProfile = async (req, res) => {
       user: {
         id: user._id,
         name: user.name,
-        email: user.email
+        email: user.email,
+        role: user.role
       }
     })
 
